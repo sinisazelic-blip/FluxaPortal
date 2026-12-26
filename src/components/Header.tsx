@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { Menu, X, ShieldCheck, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { Menu, X, ShieldCheck, ArrowRight, Radio } from "lucide-react";
 
 interface HeaderProps {
   onOpenLogin: () => void;
@@ -101,6 +102,13 @@ export default function Header({ onOpenLogin, onOpenContact }: HeaderProps) {
           >
             {t.nav.portal}
           </button>
+          <Link
+            href="/live"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-500 transition-colors"
+          >
+            <Radio className="w-3.5 h-3.5 animate-pulse" />
+            <span>Live</span>
+          </Link>
         </nav>
 
         {/* Right Actions */}
@@ -186,6 +194,14 @@ export default function Header({ onOpenLogin, onOpenContact }: HeaderProps) {
             >
               {t.nav.portal}
             </button>
+            <Link
+              href="/live"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center gap-2 text-sm font-bold text-emerald-600 py-1"
+            >
+              <Radio className="w-4 h-4 animate-pulse" />
+              <span>Live Semafor</span>
+            </Link>
           </nav>
 
           <div className="pt-4 border-t border-slate-100 flex flex-col gap-3">
