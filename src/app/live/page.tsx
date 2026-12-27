@@ -14,6 +14,9 @@ interface LaneRow {
   reaction?: string;
   rank?: number | null;
   status?: string;
+  recordTag?: string;
+  relaySwimmers?: string[] | null;
+  activeLeg?: number;
 }
 
 interface LivePayload {
@@ -27,6 +30,14 @@ interface LivePayload {
   roundName?: string;
   clock?: string;
   clockRunning?: boolean;
+  lastTrigger?: { side?: string; lane?: number; type?: string; abbr?: string; value?: string } | null;
+  presentation?: { lane?: number; name?: string; club?: string; clubLogo?: string; photo?: string; seedTime?: string; eventName?: string } | null;
+  standings?: {
+    title?: string;
+    mode?: string;
+    teams?: Array<{ code: string; name?: string; points: number; logo?: string }>;
+    topSwimmer?: { name?: string; club?: string; points?: number } | null;
+  } | null;
   lanes?: LaneRow[];
   operator?: {
     sportMode?: string;
@@ -356,6 +367,70 @@ export default function LivePage() {
               {payload?.operator?.marketingText || payload?.operator?.customMessage || "Dobrodošli na takmičenje!"}
             </p>
           </div>
+        ) : mode === "SYSTEM_TEST" && payload?.lastTrigger ? (
+          (() => {
+            const trig = payload.lastTrigger!;
+            const tType = (trig.type || "PANEL").toUpperCase();
+            const badgeCls =
+              tType === "BUTTON"
+                ? "bg-rose-50 border-rose-300 text-rose-700"
+                : tType === "BLOCK"
+                ? "bg-blue-50 border-blue-300 text-blue-700"
+                : "bg-amber-50 border-amber-300 text-amber-700";
+            const abbr = trig.abbr || (tType === "BUTTON" ? "BT" : tType === "BLOCK" ? "SB" : "TP");
+            return (
+              <div className={`flex-1 flex flex-col items-center justify-center bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl p-8 text-center shadow-sm gap-4`}>
+                <span className={`px-4 py-1.5 rounded-full border text-sm font-black uppercase ${badgeCls}`}>
+                  {trig.side || "HA1"} · STAZA {trig.lane} · {abbr}
+                </span>
+                <div className="text-3xl sm:text-5xl font-black text-slate-900">
+                  {tType === "BUTTON" ? "BUTTON (BT)" : tType === "BLOCK" ? "START BLOCK (SB)" : "TOUCH PANEL (TP)"}
+                </div>
+                {trig.value ? <div className="font-mono text-2xl font-bold text-slate-600">{trig.value}</div> : null}
+              </div>
+            );
+          })()
+        ) : mode === "PRESENTATION" && payload?.presentation?.name ? (
+          <div className={`flex-1 flex items-center justify-center bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl p-6 sm:p-10 shadow-sm`}>
+            <div className="w-full max-w-2xl flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div>
+                <div className="text-xs font-extrabold uppercase tracking-wider text-sky-600">
+                  Staza {payload.presentation.lane} · {payload.presentation.eventName || payload.eventName || "Predstavljanje"}
+                </div>
+                <div className="text-2xl sm:text-4xl font-black text-slate-900 mt-1">{payload.presentation.name}</div>
+                <div className="text-base font-bold text-slate-600 mt-1">{payload.presentation.club || ""}</div>
+              </div>
+              <div className="text-center sm:text-right px-5 py-3 rounded-xl bg-sky-50 border border-sky-200">
+                <div className="text-[11px] font-bold uppercase text-sky-600">Prijava / PB</div>
+                <div className="font-mono text-2xl sm:text-3xl font-black text-sky-800">{payload.presentation.seedTime || "—"}</div>
+              </div>
+            </div>
+          </div>
+        ) : mode === "TEAM_STANDINGS" && payload?.standings ? (
+          <div className={`bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl p-5 sm:p-7 shadow-sm space-y-4`}>
+            <div className="text-sm font-black uppercase tracking-wider text-sky-700 border-b border-slate-200 pb-2">
+              {payload.standings.title || "Ekipni plasman"}
+            </div>
+            <div className="divide-y divide-slate-200/80">
+              {(payload.standings.teams || []).map((t, i) => (
+                <div key={t.code} className="py-2.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className={`w-7 h-7 rounded-md font-mono text-xs font-black flex items-center justify-center ${i === 0 ? "bg-amber-400 text-slate-950" : "bg-slate-100 text-slate-700"}`}>
+                      {i + 1}
+                    </span>
+                    <span className="font-extrabold text-base sm:text-lg text-slate-900">{t.name || t.code}</span>
+                  </div>
+                  <span className="font-mono text-lg font-black text-sky-700">{t.points} bod</span>
+                </div>
+              ))}
+            </div>
+            {payload.standings.topSwimmer?.name ? (
+              <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm font-bold text-amber-900">
+                <span>Najuspješniji plivač: {payload.standings.topSwimmer.name} ({payload.standings.topSwimmer.club})</span>
+                <span className="font-mono font-black">{payload.standings.topSwimmer.points} FINA</span>
+              </div>
+            ) : null}
+          </div>
         ) : isSpecialPause ? (
           <div className={`flex-1 flex flex-col items-center justify-center bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl p-8 text-center shadow-sm gap-3`}>
             <Clock className="w-10 h-10 text-sky-500" />
@@ -482,57 +557,96 @@ export default function LivePage() {
             </div>
 
             <div className={`bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl overflow-hidden divide-y divide-slate-200/80 shadow-sm`}>
-              {lanes.map((r) => {
-                const empty = !r.name?.trim();
-                const displayTime = r.status || r.time || r.splitTime || (mode === "STARTLIST" ? r.seedTime : "") || "";
-                const isStatus = Boolean(r.status);
-                const rankBadgeClass = !showMedalColors
-                  ? "bg-slate-100 text-slate-800 border border-slate-300"
-                  : r.rank === 1
-                  ? "bg-amber-400 text-slate-950"
-                  : r.rank === 2
-                  ? "bg-slate-300 text-slate-950"
-                  : r.rank === 3
-                  ? "bg-amber-700 text-white"
-                  : "bg-slate-100 text-slate-700";
+              {(() => {
+                const rtNums = lanes
+                  .map((x) => parseFloat(String(x.reaction || "").replace("+", "")))
+                  .filter((v) => Number.isFinite(v) && v > 0 && v < 3);
+                const minRt = rtNums.length ? Math.min(...rtNums) : Infinity;
+                const maxRt = rtNums.length ? Math.max(...rtNums) : 0;
+                return lanes.map((r) => {
+                  const empty = !r.name?.trim();
+                  const displayTime = r.status || r.time || r.splitTime || (mode === "STARTLIST" ? r.seedTime : "") || "";
+                  const isStatus = Boolean(r.status);
+                  const rtNum = parseFloat(String(r.reaction || "").replace("+", ""));
+                  const hasRt = !empty && mode !== "STARTLIST" && Number.isFinite(rtNum) && rtNum > 0 && rtNum < 3 && Number.isFinite(minRt);
+                  const rtPct = hasRt ? Math.max(22, Math.min(100, Math.round(100 - ((rtNum - minRt) / Math.max(0.08, maxRt - minRt)) * 68))) : 0;
+                  const isFastestRt = hasRt && Math.abs(rtNum - minRt) < 0.005;
+                  const rankBadgeClass = !showMedalColors
+                    ? "bg-slate-100 text-slate-800 border border-slate-300"
+                    : r.rank === 1
+                    ? "bg-amber-400 text-slate-950"
+                    : r.rank === 2
+                    ? "bg-slate-300 text-slate-950"
+                    : r.rank === 3
+                    ? "bg-amber-700 text-white"
+                    : "bg-slate-100 text-slate-700";
 
-                return (
-                  <div
-                    key={r.lane}
-                    className={`px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 ${
-                      showMedalColors && r.rank === 1 ? "bg-amber-50/80" : ""
-                    } ${empty ? "opacity-40" : ""}`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                      <span className="w-7 h-7 rounded-md bg-sky-50 border border-sky-200 font-mono text-xs font-black flex items-center justify-center text-sky-700 shrink-0">
-                        {r.lane}
-                      </span>
-                      <div className={`min-w-0 flex-1 ${isForceLandscape ? "flex items-center justify-between gap-4" : ""}`}>
-                        <div className="font-bold text-sm sm:text-base text-slate-900 truncate">
-                          {r.name || "—"}
-                        </div>
-                        <div className="text-xs text-slate-500 truncate">
-                          {r.club || ""}
+                  return (
+                    <div
+                      key={r.lane}
+                      className={`px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 ${
+                        showMedalColors && r.rank === 1 ? "bg-amber-50/80" : ""
+                      } ${empty ? "opacity-40" : ""}`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                        <span className="w-7 h-7 rounded-md bg-sky-50 border border-sky-200 font-mono text-xs font-black flex items-center justify-center text-sky-700 shrink-0">
+                          {r.lane}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className={`min-w-0 ${isForceLandscape ? "flex items-center justify-between gap-4" : ""}`}>
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="font-bold text-sm sm:text-base text-slate-900 truncate">
+                                {r.name || "—"}
+                              </span>
+                              {r.recordTag ? (
+                                <span className="px-1.5 py-0.5 rounded bg-amber-300 text-slate-950 text-[10px] font-black shrink-0">
+                                  {r.recordTag}
+                                </span>
+                              ) : null}
+                              {hasRt ? (
+                                <span className="hidden sm:inline-flex items-center w-12 h-1.5 rounded-full bg-slate-200 overflow-hidden shrink-0" title={`RT ${r.reaction}`}>
+                                  <span className={`h-full rounded-full ${isFastestRt ? "bg-amber-400" : "bg-sky-500"}`} style={{ width: `${rtPct}%` }} />
+                                </span>
+                              ) : null}
+                            </div>
+                            <div className="text-xs text-slate-500 truncate">
+                              {r.club || ""}
+                            </div>
+                          </div>
+                          {Array.isArray(r.relaySwimmers) && r.relaySwimmers.length > 0 ? (
+                            <div className="flex flex-wrap gap-2 text-[11px] text-slate-500 mt-0.5">
+                              {r.relaySwimmers.slice(0, 4).map((sw, idx) => (
+                                <span key={idx} className={r.activeLeg === idx + 1 ? "font-bold text-sky-700" : ""}>
+                                  {idx + 1}.{sw}
+                                </span>
+                              ))}
+                            </div>
+                          ) : null}
                         </div>
                       </div>
-                    </div>
-                    <div className="flex items-center gap-2.5 shrink-0">
-                      <span
-                        className={`font-mono text-sm sm:text-lg font-black tabular-nums ${
-                          isStatus ? "text-rose-600" : r.time ? "text-emerald-700" : "text-sky-700"
-                        }`}
-                      >
-                        {displayTime}
-                      </span>
-                      {r.rank != null && (
-                        <span className={`w-7 h-7 rounded-md font-mono text-xs font-black flex items-center justify-center ${rankBadgeClass}`}>
-                          {r.rank}
+                      <div className="flex items-center gap-2.5 shrink-0">
+                        {!empty && r.reaction && mode !== "STARTLIST" ? (
+                          <span className="hidden sm:inline font-mono text-xs font-bold text-sky-600 tabular-nums">
+                            {r.reaction}
+                          </span>
+                        ) : null}
+                        <span
+                          className={`font-mono text-sm sm:text-lg font-black tabular-nums ${
+                            isStatus ? "text-rose-600" : r.time ? "text-emerald-700" : "text-sky-700"
+                          }`}
+                        >
+                          {displayTime}
                         </span>
-                      )}
+                        {r.rank != null && (
+                          <span className={`w-7 h-7 rounded-md font-mono text-xs font-black flex items-center justify-center ${rankBadgeClass}`}>
+                            {r.rank}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                });
+              })()}
             </div>
           </>
         )}
