@@ -75,7 +75,7 @@ function fmtSec(sec?: number) {
 function SportWatermark({ kind }: { kind: "SWIM" | "WATERPOLO" | "COURT" | "KAYAK" }) {
   if (kind === "WATERPOLO") {
     return (
-      <svg className="w-[420px] h-[420px] text-cyan-500/[0.07]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
+      <svg className="w-[460px] h-[460px] text-cyan-500/[0.13]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
         <circle cx="12" cy="12" r="9" />
         <path d="M3.5 10c5 2.5 12 2.5 17 0M12 3v18M5.5 6.5c3.5 1.8 9.5 1.8 13 0" />
       </svg>
@@ -83,7 +83,7 @@ function SportWatermark({ kind }: { kind: "SWIM" | "WATERPOLO" | "COURT" | "KAYA
   }
   if (kind === "KAYAK") {
     return (
-      <svg className="w-[440px] h-[440px] text-emerald-500/[0.07]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+      <svg className="w-[480px] h-[480px] text-emerald-500/[0.13]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
         <path d="M2 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0" />
         <path d="M4 12l16-4-4 5-12-1z" />
         <path d="M9 5l6 14" />
@@ -92,14 +92,14 @@ function SportWatermark({ kind }: { kind: "SWIM" | "WATERPOLO" | "COURT" | "KAYA
   }
   if (kind === "COURT") {
     return (
-      <svg className="w-[420px] h-[420px] text-amber-500/[0.07]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
+      <svg className="w-[460px] h-[460px] text-amber-500/[0.13]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
         <circle cx="12" cy="12" r="9" />
         <path d="M3 12h18M12 3v18M6 6c3.5 3.5 3.5 8.5 0 12M18 6c-3.5 3.5-3.5 8.5 0 12" />
       </svg>
     );
   }
   return (
-    <svg className="w-[440px] h-[440px] text-sky-500/[0.08]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+    <svg className="w-[480px] h-[480px] text-sky-500/[0.14]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
       <path d="M2 17c2.5 1.8 4.5 1.8 7 0s4.5-1.8 7 0 4.5 1.8 6 0" />
       <circle cx="16" cy="7" r="2.2" />
       <path d="M4 13l5.5-3.5 4 2.2 4.5-1.2" />
@@ -346,18 +346,18 @@ export default function LivePage() {
       {/* Main Content */}
       <main className="flex-1 p-3 sm:p-5 max-w-6xl w-full mx-auto flex flex-col gap-3 relative z-10">
         {mode === "MESSAGE" && payload?.operator?.customMessage ? (
-          <div className={`flex-1 flex items-center justify-center bg-white/95 border ${accentBorder} rounded-2xl p-8 text-center shadow-sm`}>
+          <div className={`flex-1 flex items-center justify-center bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl p-8 text-center shadow-sm`}>
             <p className="text-2xl sm:text-4xl font-black text-sky-700">{payload.operator.customMessage}</p>
           </div>
         ) : mode === "MARKETING" ? (
-          <div className={`flex-1 flex flex-col items-center justify-center bg-white/95 border ${accentBorder} rounded-2xl p-8 text-center shadow-sm gap-3`}>
+          <div className={`flex-1 flex flex-col items-center justify-center bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl p-8 text-center shadow-sm gap-3`}>
             <span className="text-xs font-bold uppercase tracking-widest text-purple-600">Pauza · Marketing</span>
             <p className="text-xl sm:text-3xl font-extrabold text-slate-800">
               {payload?.operator?.marketingText || payload?.operator?.customMessage || "Dobrodošli na takmičenje!"}
             </p>
           </div>
         ) : isSpecialPause ? (
-          <div className={`flex-1 flex flex-col items-center justify-center bg-white/95 border ${accentBorder} rounded-2xl p-8 text-center shadow-sm gap-3`}>
+          <div className={`flex-1 flex flex-col items-center justify-center bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl p-8 text-center shadow-sm gap-3`}>
             <Clock className="w-10 h-10 text-sky-500" />
             <h2 className="text-xl sm:text-3xl font-black text-slate-800">
               {mode === "SYSTEM_TEST" ? "Test sistema u toku" : "Pauza — Čekamo sljedeću trku"}
@@ -367,7 +367,7 @@ export default function LivePage() {
             </p>
           </div>
         ) : isPodium ? (
-          <div className={`bg-white/95 border ${accentBorder} rounded-2xl p-5 sm:p-7 shadow-sm space-y-5`}>
+          <div className={`bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl p-5 sm:p-7 shadow-sm space-y-5`}>
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-amber-600 flex items-center gap-1.5">
@@ -403,7 +403,7 @@ export default function LivePage() {
             </div>
           </div>
         ) : isFluxaSport && fsData ? (
-          <div className={`bg-white/95 border ${accentBorder} rounded-2xl p-4 sm:p-6 space-y-5 shadow-sm`}>
+          <div className={`bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl p-4 sm:p-6 space-y-5 shadow-sm`}>
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <span className="text-xs font-extrabold uppercase tracking-wider text-sky-600">
                 {fsData.profile?.name || "SPORT"} · {fsData.periodLabel || "Q1"}
@@ -430,7 +430,7 @@ export default function LivePage() {
             </div>
           </div>
         ) : isWaterpolo && wp ? (
-          <div className={`bg-white/95 border ${accentBorder} rounded-2xl p-4 sm:p-6 space-y-5 shadow-sm`}>
+          <div className={`bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl p-4 sm:p-6 space-y-5 shadow-sm`}>
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <span className="px-2.5 py-1 rounded bg-sky-100 text-sky-700 font-mono font-black text-sm">
                 Q{wp.period || 1} {wp.statusText ? `· ${wp.statusText}` : ""}
@@ -465,7 +465,7 @@ export default function LivePage() {
         ) : (
           /* SWIMMING (Light optimistic theme — Portrait cards + Landscape full table) */
           <>
-            <div className={`bg-white/95 border ${accentBorder} rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm`}>
+            <div className={`bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm`}>
               <div className="min-w-0">
                 <div className="text-xs font-bold text-sky-600 uppercase tracking-wider">
                   {payload?.eventNumber ? `Disciplina ${payload.eventNumber}` : "Plivanje"}
@@ -481,7 +481,7 @@ export default function LivePage() {
               </div>
             </div>
 
-            <div className={`bg-white/95 border ${accentBorder} rounded-2xl overflow-hidden divide-y divide-slate-200/80 shadow-sm`}>
+            <div className={`bg-white/40 backdrop-blur-[2px] border ${accentBorder} rounded-2xl overflow-hidden divide-y divide-slate-200/80 shadow-sm`}>
               {lanes.map((r) => {
                 const empty = !r.name?.trim();
                 const displayTime = r.status || r.time || r.splitTime || (mode === "STARTLIST" ? r.seedTime : "") || "";
