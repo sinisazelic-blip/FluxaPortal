@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getLiveSession } from "@/lib/live-store";
+import { getLiveSession, recordViewerPing } from "@/lib/live-store";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   const pin = req.nextUrl.searchParams.get("pin") || "";
+  const vid = req.nextUrl.searchParams.get("vid") || "";
   if (!pin.trim()) {
     return NextResponse.json({ ok: false, error: "Unesite šifru takmičenja." }, { status: 400 });
   }
@@ -14,6 +15,9 @@ export async function GET(req: NextRequest) {
       { ok: false, active: false, error: "Pogrešna šifra ili Live prenos trenutno nije aktivan." },
       { status: 404 }
     );
+  }
+  if (vid.trim()) {
+    recordViewerPing(pin, vid);
   }
   return NextResponse.json({
     ok: true,

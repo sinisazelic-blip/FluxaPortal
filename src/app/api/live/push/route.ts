@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { upsertLiveSession } from "@/lib/live-store";
+import { upsertLiveSession, getSessionStats } from "@/lib/live-store";
 
 const LIVE_SECRET = process.env.FLUXA_LIVE_SECRET || "fluxa-live-2026";
 
@@ -16,8 +16,10 @@ export async function POST(req: NextRequest) {
     }
     const active = body?.active !== false;
     const payload = active && body?.payload && typeof body.payload === "object" ? body.payload : null;
+    const statsBefore = !active ? getSessionStats(pin) : null;
     const saved = upsertLiveSession(pin, active, payload);
-    return NextResponse.json({ ok: true, active: Boolean(saved?.active), pin: saved?.pin || pin.toUpperCase() });
+    const stats = active ? getSessionStats(pin) : statsBefore || { activeNow: 0, uniqueTotal: 0, peakConcurrent: 0 };
+    return NextResponse.json({ ok: true, active: Boolean(saved?.active), pin: saved?.pin || pin.toUpperCase(), stats });
   } catch {
     return NextResponse.json({ ok: false, error: "Bad request" }, { status: 400 });
   }

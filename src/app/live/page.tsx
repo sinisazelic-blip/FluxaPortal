@@ -129,7 +129,12 @@ export default function LivePage() {
 
   const fetchState = useCallback(async (pin: string) => {
     try {
-      const res = await fetch(`/api/live/state?pin=${encodeURIComponent(pin)}`, { cache: "no-store" });
+      let vid = localStorage.getItem("fluxa_viewer_id") || "";
+      if (!vid) {
+        vid = typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `v_${Math.random().toString(36).slice(2)}_${Date.now()}`;
+        localStorage.setItem("fluxa_viewer_id", vid);
+      }
+      const res = await fetch(`/api/live/state?pin=${encodeURIComponent(pin)}&vid=${encodeURIComponent(vid)}`, { cache: "no-store" });
       const json = await res.json();
       if (!res.ok || !json.ok) {
         setError(json.error || "Prenos nije aktivan.");
