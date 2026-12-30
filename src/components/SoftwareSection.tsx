@@ -22,6 +22,9 @@ import {
   X,
   Radio,
   Truck,
+  Trophy,
+  Building2,
+  Monitor,
 } from "lucide-react";
 
 interface SoftwareSectionProps {
@@ -32,7 +35,7 @@ interface SoftwareSectionProps {
 export default function SoftwareSection({ onOpenContact, onOpenFluxaxShowcase }: SoftwareSectionProps) {
   const { t, lang } = useLanguage();
   const [activeTab, setActiveTab] = useState<
-    "pos" | "fluxar" | "dokumentart" | "entersys" | "soccs" | "logistix" | "haas" | "fluxax"
+    "pos" | "fluxar" | "dokumentart" | "entersys" | "soccs" | "logistix" | "fluxaclub" | "rental" | "fluxatiming" | "haas" | "fluxax"
   >("pos");
   const [activeSlide, setActiveSlide] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
@@ -108,6 +111,36 @@ export default function SoftwareSection({ onOpenContact, onOpenFluxaxShowcase }:
       data: t.software.modules.soccs,
       accent: "text-purple-600",
       slides: t.software.moduleSlides.soccs,
+    },
+    {
+      id: "fluxaclub" as const,
+      icon: Trophy,
+      shortName: "FluxaCLUB",
+      name: t.software.modules.fluxaclub.name,
+      tagline: t.software.modules.fluxaclub.tagline,
+      data: t.software.modules.fluxaclub,
+      accent: "text-amber-600",
+      slides: t.software.moduleSlides.fluxaclub,
+    },
+    {
+      id: "rental" as const,
+      icon: Building2,
+      shortName: "Fluxa Rental",
+      name: t.software.modules.rental.name,
+      tagline: t.software.modules.rental.tagline,
+      data: t.software.modules.rental,
+      accent: "text-teal-600",
+      slides: t.software.moduleSlides.rental,
+    },
+    {
+      id: "fluxatiming" as const,
+      icon: Monitor,
+      shortName: "FluxaTiming",
+      name: t.software.modules.fluxatiming.name,
+      tagline: t.software.modules.fluxatiming.tagline,
+      data: t.software.modules.fluxatiming,
+      accent: "text-rose-600",
+      slides: t.software.moduleSlides.fluxatiming,
     },
     {
       id: "haas" as const,
@@ -248,7 +281,7 @@ export default function SoftwareSection({ onOpenContact, onOpenFluxaxShowcase }:
           {/* Smooth Wide Pills Menu */}
           <div
             ref={tabsScrollRef}
-            className="flex items-center justify-start lg:justify-center gap-2 sm:gap-3 overflow-x-auto pb-2 pt-1 px-1 no-scrollbar select-none"
+            className="flex items-center justify-start lg:justify-center lg:flex-wrap gap-2 sm:gap-2.5 overflow-x-auto lg:overflow-visible pb-2 pt-1 px-1 no-scrollbar select-none"
           >
             {modules.map((m) => {
               const Icon = m.icon;

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CreditCard, ShieldCheck, FileText, Radio, Truck, ArrowRight } from "lucide-react";
+import { CreditCard, ShieldCheck, FileText, Radio, Truck, Trophy, Building2, Monitor, ArrowRight } from "lucide-react";
 import { ProductType } from "./ProductDetailModal";
 
 interface PillarsSectionProps {
@@ -26,7 +26,7 @@ export default function PillarsSection({ onSelectProduct }: PillarsSectionProps)
         <div className="text-center max-w-4xl mx-auto mb-12 md:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100/80 border border-sky-200 text-sky-800 text-xs font-semibold tracking-wide mb-4 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-sky-600" />
-            <span>Šest stubova tehnološkog ekosistema</span>
+            <span>Devet stubova tehnološkog ekosistema</span>
           </div>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-slate-900 tracking-tight leading-[1.2]">
             Gradimo Vaš oslonac za{" "}
@@ -39,7 +39,7 @@ export default function PillarsSection({ onSelectProduct }: PillarsSectionProps)
           </p>
         </div>
 
-        {/* Bento Grid: 6 Equal-Sized Pillars Layout (3x2 Grid) */}
+        {/* Bento Grid: 9 Equal-Sized Pillars Layout (3x3 Grid) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
 
           {/* ===================================================================
@@ -262,6 +262,108 @@ export default function PillarsSection({ onSelectProduct }: PillarsSectionProps)
 
                 <div className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-red-700 shadow-sm group-hover:scale-110 transition-transform">
                   <ArrowRight className="w-4 h-4" />
+                </div>
+              </div>
+            </div>
+
+            {/* STUB 7: FluxaCLUB */}
+            <div
+              onClick={() => handleCardClick("fluxaclub")}
+              className="rounded-3xl bg-slate-100 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden min-h-[310px] sm:min-h-[330px]"
+            >
+              <div
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 filter saturate-[1.08] contrast-[1.05]"
+                style={{
+                  backgroundImage: `url('/photo/fluxaclub-cover.jpg')`,
+                }}
+              />
+              <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent pointer-events-none" />
+
+              <div className="relative z-10 p-3.5 sm:p-4">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 text-slate-900 text-xs font-bold shadow-xs">
+                  <Trophy className="w-3.5 h-3.5 text-amber-600" />
+                  <span>07 • Klupski ERP & Blagajna</span>
+                </div>
+              </div>
+
+              <div className="relative z-10 m-3 p-3.5 sm:p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-white/80 shadow-lg">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors mb-1">
+                  FluxaCLUB
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed font-normal mb-2.5">
+                  Članarine (individualne i porodične), Listen skener blagajna, Trener mode, Lenex 3.0 takmičenja, KUF i Portal za roditelje.
+                </p>
+                <div className="flex items-center justify-between text-xs font-bold text-amber-700 pt-2 border-t border-slate-200/60">
+                  <span>Klupsko Upravljanje</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </div>
+            </div>
+
+            {/* STUB 8: Fluxa Rental */}
+            <div
+              onClick={() => handleCardClick("rental")}
+              className="rounded-3xl bg-slate-100 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden min-h-[310px] sm:min-h-[330px]"
+            >
+              <div
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 filter saturate-[1.06] contrast-[1.05]"
+                style={{
+                  backgroundImage: `url('/photo/rental-cover.jpg')`,
+                }}
+              />
+              <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent pointer-events-none" />
+
+              <div className="relative z-10 p-3.5 sm:p-4">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 text-slate-900 text-xs font-bold shadow-xs">
+                  <Building2 className="w-3.5 h-3.5 text-teal-600" />
+                  <span>08 • Zakupi, Brojila & Režije</span>
+                </div>
+              </div>
+
+              <div className="relative z-10 m-3 p-3.5 sm:p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-white/80 shadow-lg">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors mb-1">
+                  Fluxa Rental
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed font-normal mb-2.5">
+                  Automatski ERS/Vodovod PDF parseri, terensko QR + foto očitavanje brojila, Shelly Pro 3EM vršna snaga, bilans gubitaka i fakture.
+                </p>
+                <div className="flex items-center justify-between text-xs font-bold text-teal-700 pt-2 border-t border-slate-200/60">
+                  <span>Zakupi & Energetski Bilans</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </div>
+            </div>
+
+            {/* STUB 9: FluxaTiming (FluxaSCB) */}
+            <div
+              onClick={() => handleCardClick("fluxatiming")}
+              className="rounded-3xl bg-slate-100 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden min-h-[310px] sm:min-h-[330px]"
+            >
+              <div
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 filter saturate-[1.08] contrast-[1.05]"
+                style={{
+                  backgroundImage: `url('/photo/fluxatiming-cover.png')`,
+                }}
+              />
+              <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent pointer-events-none" />
+
+              <div className="relative z-10 p-3.5 sm:p-4">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 text-slate-900 text-xs font-bold shadow-xs">
+                  <Monitor className="w-3.5 h-3.5 text-rose-600" />
+                  <span>09 • Arena LED Semafori & CGi</span>
+                </div>
+              </div>
+
+              <div className="relative z-10 m-3 p-3.5 sm:p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-white/80 shadow-lg">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-rose-700 transition-colors mb-1">
+                  FluxaTiming
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed font-normal mb-2.5">
+                  Ares 21 / Quantum & Splash bridge, vaterpolo, timski i hrono sportovi, trening PaceClock, CGi TV grafike i LED rotacija sponzora.
+                </p>
+                <div className="flex items-center justify-between text-xs font-bold text-rose-700 pt-2 border-t border-slate-200/60">
+                  <span>Semafori & Tajming</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
             </div>

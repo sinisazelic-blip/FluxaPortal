@@ -91,6 +91,9 @@ export interface Translations {
       fluxa: string;
       fluxax: string;
       logistix: string;
+      fluxaclub: string;
+      rental: string;
+      fluxatiming: string;
     };
     modelTexts: {
       haas: string;
@@ -102,6 +105,9 @@ export interface Translations {
       fluxa: string;
       fluxax: string;
       logistix: string;
+      fluxaclub: string;
+      rental: string;
+      fluxatiming: string;
     };
     moduleSlides: {
       pos: SlideItem[];
@@ -113,6 +119,9 @@ export interface Translations {
       haas: SlideItem[];
       fluxax: SlideItem[];
       logistix: SlideItem[];
+      fluxaclub: SlideItem[];
+      rental: SlideItem[];
+      fluxatiming: SlideItem[];
     };
     modules: {
       haas: {
@@ -188,6 +197,33 @@ export interface Translations {
         features: string[];
       };
       logistix: {
+        name: string;
+        tagline: string;
+        problem: string;
+        solution: string;
+        benefit: string;
+        description: string;
+        features: string[];
+      };
+      fluxaclub: {
+        name: string;
+        tagline: string;
+        problem: string;
+        solution: string;
+        benefit: string;
+        description: string;
+        features: string[];
+      };
+      rental: {
+        name: string;
+        tagline: string;
+        problem: string;
+        solution: string;
+        benefit: string;
+        description: string;
+        features: string[];
+      };
+      fluxatiming: {
         name: string;
         tagline: string;
         problem: string;
@@ -444,6 +480,9 @@ export const translations: Record<Language, Translations> = {
         fluxa: "Pouzdanost Sistema:",
         fluxax: "Ultra-Low Latency Audio:",
         logistix: "Kontrola Flote & Transporta:",
+        fluxaclub: "Klupska Blagajna & Sport:",
+        rental: "Pametni Zakupi & Režije:",
+        fluxatiming: "Arena Semafori & Mjerenje:",
       },
       modelTexts: {
         haas: "Ne kupujete opremu niti brinete o kvarovima. Isporučujemo hardver, montiramo i održavamo uz mjesečni zakup.",
@@ -455,6 +494,9 @@ export const translations: Record<Language, Translations> = {
         fluxa: "Pregledno finansijsko upravljanje, cashflow likvidnost i automatsko rasknjižavanje.",
         fluxax: "Profesionalni broadcast audio sistem i P2P WebRTC pult za daljinsko vođenje i režiju spikera sa 18ms latencije.",
         logistix: "Kompletan transportni ciklus na jednom mjestu: GPS kokpit, CMR, fiskalizacija, DKV/UTA gorivo, palete i obračun dnevnica.",
+        fluxaclub: "Članarine (individualne i porodične), brza Listen blagajna, Trener mode, Lenex 3.0 takmičenja i Portal za roditelje.",
+        rental: "Od PDF računa dobavljača (ERS/Vodovod) i QR/OCR očitanja brojila sa slikom sata do Shelly 3EM pikova i fakture.",
+        fluxatiming: "Ares 21 / Quantum & Splash Meet Manager integracija, vaterpolo, timski i hrono sportovi, CGi studio i LED reklame.",
       },
       moduleSlides: {
         pos: [
@@ -682,6 +724,127 @@ export const translations: Record<Language, Translations> = {
             image: "/photo/LogisticX/alarmi.png",
           },
         ],
+        fluxaclub: [
+          {
+            title: "FluxaCLUB — Glavni Kontrolni Ekran",
+            note: "Pregled aktivnih članova, naplate članarina, dužnika, termina i brzih akcija kluba na jednom ekranu.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB HomeUI.png",
+          },
+          {
+            title: "Prijava & Korisničke Uloge (RBAC)",
+            note: "Odvojeni pristupi za Admina, Blagajnika, Trenera, Upravni odbor i Portal za roditelje i članove.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB login.png",
+          },
+          {
+            title: "Trener Mode — Evidencija Dolazaka",
+            note: "Brzo skeniranje QR/RFID kartica sportista pored bazena ili terena bez zaključavanja djece za jednog trenera.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB trener mode.png",
+          },
+          {
+            title: "Finansije, Blagajna & Lista Dužnika",
+            note: "Individualni i porodični cjenovnici, Listen skener naplata, KUF, zakupi objekata i Excel/PDF izvještaji.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB finansije.png",
+          },
+          {
+            title: "Takmičenja, Putovanja & Lenex 3.0",
+            note: "Organizacija gostovanja i domaćih mitinga, P&L bilans takmičenja, startnine i Lenex 3.0 prijave/rezultati.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB putni troškovi.png",
+          },
+          {
+            title: "Podešavanja Kluba, Pauze & EnterSYS Veza",
+            note: "Konfiguracija štampača (80mm/A4), raspusta/remonta, SMTP slanja potvrda i veze sa sportskim objektom.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB settings.png",
+          },
+        ],
+        rental: [
+          {
+            title: "Fluxa Rental — Glavni Pregled & Semafor Spremnosti",
+            note: "Bilans glavnog brojila vs. zakupci, crveni alarmi gubitaka mreže i pregled statusa svih objekata.",
+            image: "/photo/slike za fluxa ba/Rental UI.png",
+          },
+          {
+            title: "Zakupci, Prostori & Resursi",
+            note: "Upravljanje ugovorima (sat/dan/mjesec/godina), depozitima, indeksacijom kirije, brojilima i QR naljepnicama.",
+            image: "/photo/slike za fluxa ba/Rental UI2.png",
+          },
+          {
+            title: "Automatski Import PDF Računa (ERS / Vodovod)",
+            note: "Uvoz originalnih elektronskih PDF računa dobavljača sa automatskim izdvajanjem cijena, EIC kodova i gubitaka.",
+            image: "/photo/slike za fluxa ba/Rental import računa.png",
+          },
+          {
+            title: "Terensko QR + Foto/OCR Očitavanje Brojila",
+            note: "Popisivač telefonom skenira QR naljepnicu, fotografiše sat kao dokaz i čuva očitanje bez papirića.",
+            image: "/photo/slike za fluxa ba/Rental očitavanje telefonom.png",
+          },
+          {
+            title: "Mjesečni Obračun, Dvotokovni Troškovi & Fakture",
+            note: "Spoj cijena, očitanja, Shelly Pro 3EM vršne snage (15-min pikovima) i generisanje PDF obračunskog lista.",
+            image: "/photo/slike za fluxa ba/Rental obračun.png",
+          },
+          {
+            title: "Revizija, Trendovi & Energetski Bilans",
+            note: "Godišnji i YoY grafikoni potrošnje, poređenje obračuna i fakturisanja i kontrola curenja u vansezoni.",
+            image: "/photo/slike za fluxa ba/Rental revizija.png",
+          },
+          {
+            title: "Podešavanja, Shelly 3EM, Tunel & Licenca",
+            note: "10 sklopljenih modula za administratora: PURS/LPFR, SMTP, alarmni pragovi, bekap baze i FluxaUpdate.",
+            image: "/photo/slike za fluxa ba/Rental settings.png",
+          },
+        ],
+        fluxatiming: [
+          {
+            title: "FluxaTiming — Glavni Kontrolni Centar",
+            note: "Jedinstvena platforma za kontrolu LED semafora, mjerenje vremena, multimediju i broadcast grafike na borilištima.",
+            image: "/photo/slike za fluxa ba/FluxaTiming HomeUI.png",
+          },
+          {
+            title: "Plivanje — Operativna Konzola (Ares 21 / Splash)",
+            note: "Direktna veza sa Omega/Swiss Timing Ares 21 i Quantum tajmerom, Splash Meet Managerom i Lenex 3.0 fajlovima.",
+            image: "/photo/slike za fluxa ba/FluxaTiming SwimUI.png",
+          },
+          {
+            title: "Full-Color Plivački LED Semafor (SCB)",
+            note: "Prikaz staza, imena, klubova, prolaznih vremena, rekorda (WR/NR/CR) i rezultata u realnom vremenu.",
+            image: "/photo/slike za fluxa ba/FluxaTiming SwimSCB.png",
+          },
+          {
+            title: "Vodeni Sportovi — Multimedijalni Prikaz",
+            note: "Namjenski moduli za vodene sportove, pregled disciplina, trka i klupskih grbova na velikim ekranima.",
+            image: "/photo/slike za fluxa ba/FluxaTiming VodeniSportovi.png",
+          },
+          {
+            title: "Vaterpolo — Takmičarska Konzola",
+            note: "Kompletno vođenje utakmice: četvrtine, vrijeme napada (shot clock), isključenja, timeout-i i statistika igrača.",
+            image: "/photo/slike za fluxa ba/FluxaTiming Waterpolo konzola.png",
+          },
+          {
+            title: "Vaterpolo — Kontrolni Ekran & LED Semafor",
+            note: "Usklađen kontrolni pult sudija i pregledan vaterpolo LED semafor za publiku i TV prenos.",
+            image: "/photo/slike za fluxa ba/FluxaTiming Vaterpolo SCB UI.png",
+          },
+          {
+            title: "Timski Sportovi (Košarka, Rukomet, Futsal, Odbojka)",
+            note: "Konfigurabilni sportski profili sa satom utakmice, faulovima, setovima/periodima i audio sirenama.",
+            image: "/photo/slike za fluxa ba/FluxaTiming TimskiSportovi.png",
+          },
+          {
+            title: "Hrono & Ski Sportovi + Trening PaceClock",
+            note: "Chrono režim za pojedinačne startove i precizan bazenski PaceClock za trenažne serije.",
+            image: "/photo/slike za fluxa ba/FluxaTiming CronoSportovi.png",
+          },
+          {
+            title: "CGi Studio — Broadcast TV Grafike",
+            note: "Generisanje grafičkih potpisa (lower-thirds), rezultata uživo i overlay slojeva za video strim i prenos.",
+            image: "/photo/slike za fluxa ba/FluxaTiming CGi studio.png",
+          },
+          {
+            title: "Marketing & Sponzor Rotacija na LED Displejima",
+            note: "Automatsko puštanje reklama, spotova i logotipa sponzora između trka i u pauzama utakmica.",
+            image: "/photo/slike za fluxa ba/FluxaTiming MarketingUI.png",
+          },
+        ],
       },
       modules: {
         haas: {
@@ -831,6 +994,57 @@ export const translations: Record<Language, Translations> = {
             "Vozački & Vlasnički QR Tunel: slikanje ovjerenog CMR-a sa terena i dvosmjerni chat sa upravom",
             "Troškovnik, DKV/UTA uvoz goriva (CSV), saldo Euro-paleta i praćenje dangube na rampama",
             "Usklađenost & Alarmi: semafor isteka registracije, tahografa, ADR, CEMT i servisa",
+          ],
+        },
+        fluxaclub: {
+          name: "FluxaCLUB",
+          tagline: "Univerzalni Klupski ERP, Blagajna, Članarine i Lenex 3.0",
+          problem: "Evidencija članova u Excelu, zaboravljeni obračuni članarina, ručno pisanje priznanica, haos oko ljekarskih pregleda i nepregledni troškovi odlazaka na takmičenja.",
+          solution: "Kompletna desktop i web platforma za sportske klubove: automatski mjesečni obračun (individualni i porodični), Listen skener naplata, Trener mode, KUF, Lenex 3.0 i Portal za roditelje.",
+          benefit: "Blagajnik naplaćuje za 5 sekundi skeniranjem kartice, Uprava vidi tačnu listu dužnika i P&L svakog takmičenja, a roditelji sami prate uplate i dolaske.",
+          description:
+            "Profesionalni sistem za plivačke, vaterpolo, borilačke, atletske i ekipne klubove koji objedinjuje blagajnu, članstvo, treninge, takmičenja i vezu sa sportskim objektima.",
+          features: [
+            "Individualni i porodični cjenovnik (1 / 2 / 3+ djece) sa automatskim obračunom 1. u mjesecu",
+            "Listen (Skener) blagajna: skeniranje QR/RFID kartice odmah otvara uplatnicu i štampa 80mm/A4 potvrdu",
+            "Trener mode: brza evidencija dolazaka na trening bez zaključavanja sportista za jednog trenera",
+            "Takmičenja & Lenex 3.0: uvoz .lef/.lxf poziva, PB vremena, prijave, startnine i P&L bilans mitinga",
+            "Portal za roditelje i članove (preko Cloudflare tunela): uvid u uplate, PDF potvrde, dolaske i vremena",
+            "Finansije, KUF, zakupi objekata, pauze/remonti, RBAC uloge i veza sa EnterSYS / PoolManager-om",
+          ],
+        },
+        rental: {
+          name: "Fluxa Rental",
+          tagline: "Pametno Upravljanje Zakupima, Brojilima i Režijskim Troškovima",
+          problem: "Ručno prepisivanje brojila sa papirića, zbirni računi za struju i vodu bez uvida u gubitke mreže, rasprave sa zakupcima i prelivanje vršne snage na tuđi račun.",
+          solution: "Sve na jednoj kičmi: uvoz originalnih PDF računa dobavljača (ERS/Vodovod), QR + foto očitanje brojila telefonom, Shelly Pro 3EM 15-minutna vršna snaga i automatski PDF obračun.",
+          benefit: "Nula rasprava sa zakupcima (svako dobija sliku sata i tačnu cijenu sa ulaznog računa) i trenutni crveni alarm čim se pojavi curenje ili gubitak na mreži.",
+          description:
+            "Web i desktop platforma za tržne centre, poslovne zgrade, sportske komplekse, hale i stanove koja automatizuje ugovore, režije, fakturisanje i kontrolu gubitaka.",
+          features: [
+            "Automatski PDF parseri (Elektroprivreda RS 10kV, Vodovod, Čistoća) sa izdvajanjem EIC kodova i tarifa",
+            "Terensko QR + Foto/OCR očitanje brojila mobitelom uz obaveznu fotografiju sata kao dokaz",
+            "Shelly Pro 3EM integracija: 15-minutno praćenje vršne snage (OC) i poštena raspodjela pikova",
+            "Dvotokovni troškovi (prefakturisano vs. direktno dobavljaču), depoziti, indeksacija kirije i primopredaja",
+            "EXTERNAL_ERP (Pantheon prilog) ili INTERNAL_INVOICING (PDF fakture, KIF, PURS fiskalizacija)",
+            "Semafor spremnosti, bilans glavnog brojila vs. zakupci, Revizija i Portal za zakupce",
+          ],
+        },
+        fluxatiming: {
+          name: "FluxaTiming (FluxaSCB)",
+          tagline: "Multimedijalni Kontroler Sportskih Semafora, Tajminga i Arena Grafika",
+          problem: "Veliki full-color LED semafori u arenama često služe samo za statične reklame jer ne postoji softver koji pouzdano spaja Ares 21 / Quantum tajmer i Splash Meet Manager sa modernim ekranima.",
+          solution: "Profesionalni Electron kontroler i multi-sport engine koji u realnom vremenu prima podatke sa Omega/Swiss Timing tajmera i distribuira ih na LED semafore, TV grafike (CGi) i sponzor ekrane.",
+          benefit: "Jedan operater sa jednog mjesta vodi plivačke mitinge, vaterpolo, timske i hrono sportove, CGi TV grafike i automatsku rotaciju reklama sponzora.",
+          description:
+            "Kompletan arena sistem za kontrolu full-color LED semafora, mjerenje vremena, audio sirene i broadcast grafike — od plivanja i vaterpola do košarke, rukometa, futsala i skijanja.",
+          features: [
+            "Omega / Swiss Timing Ares 21 & Quantum protokol (TCP/Serial) + Splash Meet Manager & Lenex 3.0",
+            "Multi-sport Engine: Plivanje, Vaterpolo (shot clock, isključenja), Košarka, Fudbal, Futsal, Rukomet, Odbojka, Ski Chrono",
+            "DisplayFleet & Lane ekrani: istovremeno vođenje glavnog LED semafora, startnih blokova i trening PaceClock-a",
+            "CGi Studio: broadcast TV grafike uživo (lower-thirds, rezultati, rekordi WR/NR/CR) za video produkciju",
+            "MarketingUI: automatska rotacija sponzorskih banera i video reklama između trka i u pauzama",
+            "AudioFleet & TriggerAdapter + Elgato Stream Deck prečice i Fluxa Cloud licenciranje (15 dana offline grace)",
           ],
         },
       },
@@ -1100,6 +1314,9 @@ export const translations: Record<Language, Translations> = {
         fluxa: "System Reliability:",
         fluxax: "Ultra-Low Latency Audio:",
         logistix: "Fleet & Transport Control:",
+        fluxaclub: "Club Treasury & Sports:",
+        rental: "Smart Leases & Utilities:",
+        fluxatiming: "Arena Scoreboards & Timing:",
       },
       modelTexts: {
         haas: "No upfront equipment purchases or repair worries. We supply hardware, install it, and provide ongoing maintenance on a monthly lease.",
@@ -1111,6 +1328,9 @@ export const translations: Record<Language, Translations> = {
         fluxa: "Clear financial management, predictive cashflow liquidity, and automated ledger matching.",
         fluxax: "Enterprise broadcast audio engine and P2P WebRTC portal for remote talent recording and voiceover direction with 18ms latency.",
         logistix: "Complete transport lifecycle in one place: GPS cockpit, CMR, fiscal invoicing, DKV/UTA fuel import, pallet ledger, and driver payroll.",
+        fluxaclub: "Individual & family memberships, fast Listen scanner treasury, Coach mode, Lenex 3.0 meets, and Parent Portal.",
+        rental: "From utility PDF imports (electricity/water) and QR/photo meter readings to Shelly 3EM peak power billing and PDF statements.",
+        fluxatiming: "Ares 21 / Quantum & Splash Meet Manager bridge, water polo, team & chrono sports, CGi broadcast overlays, and sponsor LED rotation.",
       },
       moduleSlides: {
         pos: [
@@ -1338,6 +1558,127 @@ export const translations: Record<Language, Translations> = {
             image: "/photo/LogisticX/alarmi.png",
           },
         ],
+        fluxaclub: [
+          {
+            title: "FluxaCLUB — Main Control Dashboard",
+            note: "Overview of active members, membership billing, debtors, training schedules, and quick club actions.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB HomeUI.png",
+          },
+          {
+            title: "Sign-In & Role-Based Access (RBAC)",
+            note: "Dedicated access for Admin, Treasurer, Coach, Board of Directors, and the Parent & Member Portal.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB login.png",
+          },
+          {
+            title: "Coach Mode — Poolside Attendance",
+            note: "Rapid QR/RFID card scanning at the pool or field without locking athletes to a single coach.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB trener mode.png",
+          },
+          {
+            title: "Treasury, Listen Scanner & Debtors",
+            note: "Individual and family pricing, barcode/QR scanner checkout, KUF supplier invoices, venue leases, and Excel/PDF reports.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB finansije.png",
+          },
+          {
+            title: "Competitions, Travel & Lenex 3.0",
+            note: "Away trips and home meets, event P&L balance, entry fees, and full Lenex 3.0 entry/results workflow.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB putni troškovi.png",
+          },
+          {
+            title: "Club Settings, Breaks & EnterSYS Sync",
+            note: "80mm/A4 printer setup, seasonal breaks, SMTP receipt delivery, and PoolManager/EnterSYS venue integration.",
+            image: "/photo/slike za fluxa ba/FluxaCLUB settings.png",
+          },
+        ],
+        rental: [
+          {
+            title: "Fluxa Rental — Readiness Traffic Light & Balance",
+            note: "Main meter vs. tenant consumption balance, red network-loss alerts, and multi-site facility overview.",
+            image: "/photo/slike za fluxa ba/Rental UI.png",
+          },
+          {
+            title: "Tenants, Spaces & Assets Registry",
+            note: "Manage contracts (hour/day/month/year), deposits, rent indexation, sub-meters, and printable QR labels.",
+            image: "/photo/slike za fluxa ba/Rental UI2.png",
+          },
+          {
+            title: "Automated Utility PDF Parsers",
+            note: "Import original electronic supplier PDF bills (electricity, water, waste) with automatic EIC and tariff extraction.",
+            image: "/photo/slike za fluxa ba/Rental import računa.png",
+          },
+          {
+            title: "Field QR + Photo/OCR Meter Reading",
+            note: "Technicians scan the meter QR label by phone and snap a photo proof of the dial — zero paper notes.",
+            image: "/photo/slike za fluxa ba/Rental očitavanje telefonom.png",
+          },
+          {
+            title: "Monthly Billing, Dual-Flow Costs & Invoices",
+            note: "Combines tariffs, meter readings, Shelly Pro 3EM 15-min peak power, and generates PDF billing statements.",
+            image: "/photo/slike za fluxa ba/Rental obračun.png",
+          },
+          {
+            title: "Audit, YoY Trends & Energy Balance",
+            note: "Annual and year-over-year consumption charts, billed vs. invoiced checks, and off-season leakage detection.",
+            image: "/photo/slike za fluxa ba/Rental revizija.png",
+          },
+          {
+            title: "Admin Settings, Shelly 3EM & Licensing",
+            note: "10 collapsible admin modules: fiscalization, SMTP, alert thresholds, SQLite backup, and FluxaUpdate.",
+            image: "/photo/slike za fluxa ba/Rental settings.png",
+          },
+        ],
+        fluxatiming: [
+          {
+            title: "FluxaTiming — Arena Command Center",
+            note: "Unified platform for full-color LED scoreboards, race timing, multimedia, and broadcast graphics.",
+            image: "/photo/slike za fluxa ba/FluxaTiming HomeUI.png",
+          },
+          {
+            title: "Aquatics Operator Console (Ares 21 / Splash)",
+            note: "Direct TCP/Serial bridge to Omega/Swiss Timing Ares 21 & Quantum timers, Splash Meet Manager, and Lenex 3.0.",
+            image: "/photo/slike za fluxa ba/FluxaTiming SwimUI.png",
+          },
+          {
+            title: "Full-Color Swimming LED Scoreboard (SCB)",
+            note: "Live lanes, athlete names, clubs, splits, records (WR/NR/CR), and real-time race results.",
+            image: "/photo/slike za fluxa ba/FluxaTiming SwimSCB.png",
+          },
+          {
+            title: "Aquatics Multimedia Display",
+            note: "Dedicated aquatics presentation views, event schedules, and club crests on large arena LED walls.",
+            image: "/photo/slike za fluxa ba/FluxaTiming VodeniSportovi.png",
+          },
+          {
+            title: "Water Polo — Competition Console",
+            note: "Full match control: periods, shot clock, exclusions, timeouts, and player statistics.",
+            image: "/photo/slike za fluxa ba/FluxaTiming Waterpolo konzola.png",
+          },
+          {
+            title: "Water Polo — Control Screen & LED Scoreboard",
+            note: "Synchronized referee control deck and crisp water polo LED scoreboard for spectators and broadcast.",
+            image: "/photo/slike za fluxa ba/FluxaTiming Vaterpolo SCB UI.png",
+          },
+          {
+            title: "Team Sports (Basketball, Handball, Futsal, Volleyball)",
+            note: "Configurable sport profiles with game clock, fouls, sets/periods, and arena audio horns.",
+            image: "/photo/slike za fluxa ba/FluxaTiming TimskiSportovi.png",
+          },
+          {
+            title: "Chrono & Ski Sports + Training PaceClock",
+            note: "Chrono mode for individual time trials and precision poolside PaceClock for training sets.",
+            image: "/photo/slike za fluxa ba/FluxaTiming CronoSportovi.png",
+          },
+          {
+            title: "CGi Studio — Live Broadcast Graphics",
+            note: "Real-time lower-thirds, live results, and broadcast overlay graphics for video streams.",
+            image: "/photo/slike za fluxa ba/FluxaTiming CGi studio.png",
+          },
+          {
+            title: "Marketing & Sponsor Rotation on LED Walls",
+            note: "Automated sponsor banners and commercial video playback between races and match breaks.",
+            image: "/photo/slike za fluxa ba/FluxaTiming MarketingUI.png",
+          },
+        ],
       },
       modules: {
         haas: {
@@ -1487,6 +1828,57 @@ export const translations: Record<Language, Translations> = {
             "Driver & Owner QR Tunnel: mobile photo upload of signed CMRs from the ramp and two-way dispatch chat",
             "Expenses, DKV/UTA Fuel Import (CSV), Euro-pallet balance ledger, and dock detention tracking",
             "Compliance & Alerts: traffic-light monitoring for registration, tachograph, ADR, CEMT, and maintenance",
+          ],
+        },
+        fluxaclub: {
+          name: "FluxaCLUB",
+          tagline: "Universal Sports Club ERP, Treasury, Memberships & Lenex 3.0",
+          problem: "Member lists in Excel, missed monthly fee runs, handwritten receipts, expired medical checks, and unclear competition trip costs.",
+          solution: "Complete desktop and web platform for sports clubs: automated monthly billing (individual & family tiers), Listen scanner checkout, Coach mode, KUF, Lenex 3.0, and Parent Portal.",
+          benefit: "Treasurers check out members in 5 seconds by scanning a card, management sees exact debtors and per-meet P&L, and parents track payments and attendance online.",
+          description:
+            "Professional management system for swimming, water polo, martial arts, athletics, and team sports clubs uniting treasury, memberships, training, meets, and venue sync.",
+          features: [
+            "Individual and family pricing tiers (1 / 2 / 3+ children) with automated 1st-of-month billing",
+            "Listen (Scanner) treasury: scanning a QR/RFID card opens the payment slip and prints 80mm/A4 receipts",
+            "Coach mode: rapid poolside/field attendance scanning without locking athletes to a single coach",
+            "Meets & Lenex 3.0: .lef/.lxf invite import, PB times, entries, host entry fees, and meet P&L balance",
+            "Parent & Member Portal (via Cloudflare Tunnel): self-service view of payments, PDF receipts, attendance, and times",
+            "Treasury, KUF supplier bills, facility leases, seasonal breaks, RBAC roles, and EnterSYS / PoolManager sync",
+          ],
+        },
+        rental: {
+          name: "Fluxa Rental",
+          tagline: "Smart Lease, Sub-Meter & Utility Cost Management",
+          problem: "Handwritten meter readings, lump-sum electricity and water bills with hidden network losses, tenant disputes, and peak power charges spilled onto the landlord.",
+          solution: "All on one backbone: electronic utility PDF bill parsers, mobile QR + photo meter reading, Shelly Pro 3EM 15-minute peak power tracking, and automated PDF billing statements.",
+          benefit: "Zero tenant disputes (every statement includes meter photo proof and exact supplier unit rates) plus instant red alerts for off-season leakage or losses.",
+          description:
+            "Web and desktop platform for shopping malls, office buildings, sports complexes, halls, and apartments automating leases, utilities, invoicing, and loss detection.",
+          features: [
+            "Automated utility PDF parsers (electricity, water, waste) extracting EIC codes, tariffs, and transformer losses",
+            "Field QR + Photo/OCR mobile meter reading with mandatory dial photo proof",
+            "Shelly Pro 3EM integration: 15-minute peak power (OC) monitoring and fair peak-demand allocation",
+            "Dual-flow costs (reinvoiced vs. direct-to-provider), deposits, rent indexation, and check-in/out protocols",
+            "EXTERNAL_ERP (Pantheon attachment) or INTERNAL_INVOICING (PDF invoices, KIF ledger, fiscalization)",
+            "Readiness traffic light, main meter vs. tenants balance, YoY audit trends, and Tenant Portal",
+          ],
+        },
+        fluxatiming: {
+          name: "FluxaTiming (FluxaSCB)",
+          tagline: "Multimedia Sports Scoreboard Controller, Timing & Arena Graphics",
+          problem: "Large full-color arena LED walls often sit idle showing static ads because no software reliably bridges Ares 21 / Quantum timers and Splash Meet Manager to modern displays.",
+          solution: "Professional Electron controller and multi-sport engine receiving live Omega/Swiss Timing telemetry and driving LED scoreboards, broadcast CGi overlays, and sponsor rotations.",
+          benefit: "One operator runs swimming meets, water polo, team and chrono sports, live CGi TV graphics, and automated sponsor playback from a single desk.",
+          description:
+            "Complete arena platform for full-color LED scoreboards, race timing, arena audio horns, and broadcast graphics — from swimming and water polo to basketball, handball, futsal, and skiing.",
+          features: [
+            "Omega / Swiss Timing Ares 21 & Quantum protocol (TCP/Serial) + Splash Meet Manager & Lenex 3.0",
+            "Multi-sport Engine: Swimming, Water Polo (shot clock, exclusions), Basketball, Football, Futsal, Handball, Volleyball, Ski Chrono",
+            "DisplayFleet & Lane displays: simultaneous main LED wall, lane/block displays, and poolside training PaceClock",
+            "CGi Studio: live broadcast TV overlays (lower-thirds, results, WR/NR/CR records) for video production",
+            "MarketingUI: automated rotation of sponsor banners and commercial clips between races and match breaks",
+            "AudioFleet & TriggerAdapter + Elgato Stream Deck shortcuts and Fluxa Cloud licensing (15-day offline grace)",
           ],
         },
       },

@@ -16,7 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-export type ProductType = "fluxapos" | "fluxax" | "dokumentart" | "entersys" | "swisstiming" | "logistix";
+export type ProductType = "fluxapos" | "fluxax" | "dokumentart" | "entersys" | "swisstiming" | "logistix" | "fluxaclub" | "rental" | "fluxatiming";
 
 interface ProductDetailModalProps {
   product: ProductType | null;
@@ -300,6 +300,141 @@ const productsData: Record<ProductType, ProductInfo> = {
       { value: "BiH / INO", label: "LPFR/PURS fiskalizacija & CMR" },
     ],
   },
+  fluxaclub: {
+    id: "fluxaclub",
+    badge: "Klupski ERP, Blagajna & Sport",
+    title: "FluxaCLUB",
+    subtitle: "Članarine, Listen Blagajna, Lenex 3.0 & Portal za Roditelje",
+    themeColor: "text-amber-700",
+    bgGradient: "from-amber-50 via-yellow-50/30 to-white",
+    badgeColor: "bg-amber-100 text-amber-800 border-amber-200",
+    tagline: "Kompletno finansijsko, administrativno i sportsko vođenje kluba — od 5-sekundne naplate skenerom do P&L bilansa takmičenja.",
+    description: [
+      "FluxaCLUB je desktop i web aplikacija za plivačke, vaterpolo, borilačke, atletske i ekipne klubove. Radi na računaru u kancelariji kluba uz siguran vanjski pristup preko Cloudflare tunela za trenere, blagajnika, Upravni odbor i roditelje.",
+      "Podržava individualni i porodični cjenovnik (1 / 2 / 3+ djece), automatsko mjesečno obračunavanje članarina, Listen skener naplate sa 80mm/A4 štampom, Trener mode pored bazena/terena, KUF i zakupe objekata, Lenex 3.0 (.lef/.lxf) prijave i rezultate, te Portal za roditelje.",
+    ],
+    keyFeatures: [
+      {
+        title: "Blagajna & Listen Skener",
+        desc: "Skeniranje QR/RFID kartice odmah otvara uplatnicu člana ili čitave porodice i štampa potvrdu.",
+      },
+      {
+        title: "Porodični & Individualni Obračun",
+        desc: "Automatsko zaduženje 1. u mjesecu uz poštovanje pauza, raspusta i remonta objekta.",
+      },
+      {
+        title: "Trener Mode & EnterSYS Veza",
+        desc: "Brza evidencija dolazaka na trening i povlačenje stvarnih prolazaka kroz tripode na bazenu.",
+      },
+      {
+        title: "Takmičenja, P&L & Lenex 3.0",
+        desc: "Odlazak na mitinge, organizacija domaćih takmičenja, startnine, P&L bilans i Portal za roditelje.",
+      },
+    ],
+    screenshots: [
+      { url: "/photo/slike za fluxa ba/FluxaCLUB HomeUI.png", title: "Glavni kontrolni ekran kluba" },
+      { url: "/photo/slike za fluxa ba/FluxaCLUB trener mode.png", title: "Trener mode — evidencija dolazaka" },
+      { url: "/photo/slike za fluxa ba/FluxaCLUB finansije.png", title: "Finansije, blagajna i lista dužnika" },
+      { url: "/photo/slike za fluxa ba/FluxaCLUB putni troškovi.png", title: "Takmičenja, putovanja i Lenex 3.0" },
+      { url: "/photo/slike za fluxa ba/FluxaCLUB login.png", title: "Prijava i RBAC uloge" },
+      { url: "/photo/slike za fluxa ba/FluxaCLUB settings.png", title: "Podešavanja kluba, štampači i tunel" },
+    ],
+    stats: [
+      { value: "5 sek", label: "Naplata članarine skeniranjem kartice" },
+      { value: "Lenex 3.0", label: "Prijave, PB vremena i rezultati" },
+      { value: "5 Uloga", label: "Admin, Blagajnik, Trener, UO, Roditelj" },
+    ],
+  },
+  rental: {
+    id: "rental",
+    badge: "Zakupi, Brojila & Režijski Troškovi",
+    title: "Fluxa Rental",
+    subtitle: "ERS/Vodovod PDF Parseri, QR/OCR Brojila & Shelly Pro 3EM",
+    themeColor: "text-teal-700",
+    bgGradient: "from-teal-50 via-emerald-50/30 to-white",
+    badgeColor: "bg-teal-100 text-teal-800 border-teal-200",
+    tagline: "Sve na jednoj kičmi: od ulaznog PDF računa dobavljača i QR očitavanja sa slikom sata do automatskog obračuna i alarma gubitaka.",
+    description: [
+      "Fluxa Rental eliminiše papiriće, Excel tabele i rasprave sa zakupcima poslovnih prostora, hala, stanova, parkinga ili opreme. Automatski uvozi originalne PDF račune (ERS 10kV, Vodovod, Čistoća), izdvaja jedinične cijene i EIC kodove, te prati dvotokovne troškove (prefakturisano vs. direktno dobavljaču).",
+      "Tehnička služba telefonom skenira QR naljepnicu na brojilu i prilaže fotografiju sata kao dokaz, dok Shelly Pro 3EM na svakih 15 minuta mjeri vršnu snagu (OC) kako bi veliki potrošači platili pikove koje su sami napravili.",
+    ],
+    keyFeatures: [
+      {
+        title: "Automatski PDF Parseri",
+        desc: "Uvoz originalnih ERS 10kV, Vodovod i Čistoća PDF računa sa izdvajanjem cijena i gubitaka trafoa.",
+      },
+      {
+        title: "Terensko QR + Foto/OCR Očitanje",
+        desc: "Popisivač telefonom skenira QR kod brojila i slika sat — PDF izvještaj zakupcu sadrži sliku brojila.",
+      },
+      {
+        title: "Shelly Pro 3EM & Bilans Mreže",
+        desc: "15-minutno mjerenje vršne snage i automatski crveni alarm ako postoji neobjašnjiv gubitak na mreži.",
+      },
+      {
+        title: "ERP Prilog ili Interna Faktura",
+        desc: "Podržava rad uz Pantheon (EXTERNAL_ERP) ili samostalno PDF/PURS fakturisanje + Portal zakupca.",
+      },
+    ],
+    screenshots: [
+      { url: "/photo/slike za fluxa ba/Rental UI.png", title: "Glavni pregled i semafor spremnosti" },
+      { url: "/photo/slike za fluxa ba/Rental UI2.png", title: "Zakupci, prostori i brojila" },
+      { url: "/photo/slike za fluxa ba/Rental import računa.png", title: "Automatski import PDF računa" },
+      { url: "/photo/slike za fluxa ba/Rental očitavanje telefonom.png", title: "QR + foto očitavanje brojila" },
+      { url: "/photo/slike za fluxa ba/Rental obračun.png", title: "Mjesečni obračun i fakture" },
+      { url: "/photo/slike za fluxa ba/Rental revizija.png", title: "Revizija, trendovi i bilans" },
+    ],
+    stats: [
+      { value: "15 min", label: "Shelly Pro 3EM praćenje vršne snage" },
+      { value: "QR + Foto", label: "Dokaz svakog očitanja na PDF-u" },
+      { value: "0 gubitaka", label: "Automatski alarmi curenja mreže" },
+    ],
+  },
+  fluxatiming: {
+    id: "fluxatiming",
+    badge: "LED Semafori, Tajming & CGi Studio",
+    title: "FluxaTiming (FluxaSCB)",
+    subtitle: "Ares 21 / Quantum & Splash Bridge + Multi-Sport & Broadcast CGi",
+    themeColor: "text-rose-700",
+    bgGradient: "from-rose-50 via-slate-50/40 to-white",
+    badgeColor: "bg-rose-100 text-rose-800 border-rose-200",
+    tagline: "Multimedijalni kontroler koji pretvara velike arena LED semafore u profesionalni sportski, televizijski i sponzorski centar.",
+    description: [
+      "FluxaTiming (FluxaSCB) rješava ključni problem sportskih arena: povezuje Omega / Swiss Timing Ares 21 i Quantum tajmere (TCP/Serial), Splash Meet Manager i Lenex 3.0 direktno sa velikim full-color LED semaforima, ekranima po stazama (DisplayFleet) i TV prenosima (CGi Studio).",
+      "Pored vodenih sportova (plivanje, trening PaceClock i kompletna vaterpolo konzola sa vremenom napada i isključenjima), sadrži i multi-sport engine za košarku, rukomet, futsal, fudbal, odbojku i skijanje (Chrono), audio sirene (AudioFleet), Elgato Stream Deck prečice i automatsku rotaciju reklama sponzora (MarketingUI).",
+    ],
+    keyFeatures: [
+      {
+        title: "Ares 21 / Quantum & Splash Bridge",
+        desc: "Nativni parser SOH/EOT frejmova u realnom vremenu sa prikazom staza, prolaza i rekorda (WR/NR/CR).",
+      },
+      {
+        title: "Vaterpolo, Timski & Hrono Sportovi",
+        desc: "Vaterpolo shot clock i isključenja, plus profili za košarku, rukomet, futsal, odbojku i skijanje.",
+      },
+      {
+        title: "CGi Studio & DisplayFleet",
+        desc: "TV broadcast grafike (lower-thirds, rezultati uživo), startni blokovi i bazenski trening PaceClock.",
+      },
+      {
+        title: "MarketingUI & AudioFleet",
+        desc: "Automatska rotacija sponzorskih spotova u pauzama, elektronska sirena i Fluxa Cloud licenca.",
+      },
+    ],
+    screenshots: [
+      { url: "/photo/slike za fluxa ba/FluxaTiming HomeUI.png", title: "Glavni kontrolni centar arene" },
+      { url: "/photo/slike za fluxa ba/FluxaTiming SwimUI.png", title: "Plivanje — operativna konzola" },
+      { url: "/photo/slike za fluxa ba/FluxaTiming SwimSCB.png", title: "Full-color plivački LED semafor" },
+      { url: "/photo/slike za fluxa ba/FluxaTiming Waterpolo konzola.png", title: "Vaterpolo takmičarska konzola" },
+      { url: "/photo/slike za fluxa ba/FluxaTiming CGi studio.png", title: "CGi Studio — broadcast TV grafike" },
+      { url: "/photo/slike za fluxa ba/FluxaTiming MarketingUI.png", title: "Marketing & rotacija sponzora" },
+    ],
+    stats: [
+      { value: "8+ Sportova", label: "Plivanje, vaterpolo, timski i hrono" },
+      { value: "Ares 21", label: "TCP/Serial + Splash & Lenex 3.0" },
+      { value: "CGi + LED", label: "TV grafike i sponzor rotacija" },
+    ],
+  },
 };
 
 export default function ProductDetailModal({
@@ -333,6 +468,12 @@ export default function ProductDetailModal({
               ? "bg-blue-600"
               : product === "logistix"
               ? "bg-indigo-600"
+              : product === "fluxaclub"
+              ? "bg-amber-500"
+              : product === "rental"
+              ? "bg-teal-600"
+              : product === "fluxatiming"
+              ? "bg-rose-600"
               : "bg-red-600"
           }`}
         />

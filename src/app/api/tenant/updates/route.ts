@@ -68,12 +68,61 @@ export async function GET(req: NextRequest) {
           "Vozački i vlasnički QR tunel sa slanjem CMR-a i dvosmjernim chatom",
         ],
       },
+      {
+        id: "fluxaclub",
+        name: "FluxaCLUB (Klupski ERP & Blagajna)",
+        version: "v1.1.54",
+        releaseDate: "2026-12-30",
+        size: "42.0 MB",
+        description: "Univerzalni klupski ERP: individualne i porodične članarine, Listen skener blagajna, Trener mode, Lenex 3.0 i Portal za roditelje.",
+        downloadUrl: "/downloads/fluxaclub-latest.zip",
+        profileRequired: "FLUXACLUB",
+        changelog: [
+          "Automatsko mjesečno obračunavanje članarina (individualni i porodični cjenovnik)",
+          "Listen skener blagajna sa 80mm/A4 štampom i KUF evidencijom",
+          "Portal za roditelje i članove preko Cloudflare tunela",
+        ],
+      },
+      {
+        id: "rental",
+        name: "Fluxa Rental (Zakupi, Brojila & Režije)",
+        version: "v1.0.31",
+        releaseDate: "2026-12-30",
+        size: "28.5 MB",
+        description: "Sistem za upravljanje zakupima, ERS/Vodovod PDF parserima, QR + Foto/OCR očitanjima brojila i Shelly Pro 3EM vršnom snagom.",
+        downloadUrl: "/downloads/rental-latest.zip",
+        profileRequired: "RENTAL",
+        changelog: [
+          "Automatski ERS 10kV i Vodovod PDF parseri sa provjerom gubitaka mreže",
+          "Terensko QR + Foto/OCR očitanje brojila telefonom i Shelly Pro 3EM integracija",
+          "Dvotokovni troškovi (REINVOICED vs. DIRECT_TO_PROVIDER) i Dosije zakupca",
+        ],
+      },
+      {
+        id: "fluxatiming",
+        name: "FluxaTiming / FluxaSCB (Arena Semafori & Tajming)",
+        version: "v1.4.8",
+        releaseDate: "2026-12-30",
+        size: "46.8 MB",
+        description: "Multimedijalni kontroler LED semafora (Ares 21 / Quantum / Splash Meet Manager), vaterpolo, timski/hrono sportovi, CGi studio i reklame.",
+        downloadUrl: "/downloads/fluxascb-latest.zip",
+        profileRequired: "FLUXATIMING",
+        changelog: [
+          "Omega Ares 21 / Quantum TCP & Serial protokol + Lenex 3.0 i Splash Meet Manager",
+          "Multi-sport engine (Plivanje, Vaterpolo, Košarka, Rukomet, Futsal, Odbojka, Ski Chrono)",
+          "CGi Studio TV grafike uživo i MarketingUI rotacija sponzora",
+        ],
+      },
     ];
 
     let filtered = packages;
     if (profile !== "ALL") {
       filtered = packages.filter(
-        (p) => p.profileRequired === profile || (profile === "ENTERSYS" && p.id === "fluxapos")
+        (p) =>
+          p.profileRequired === profile ||
+          (profile === "ENTERSYS" && p.id === "fluxapos") ||
+          (profile === "ZAKUPAC" && p.id === "rental") ||
+          (profile === "FLUXASCB" && p.id === "fluxatiming")
       );
     }
 

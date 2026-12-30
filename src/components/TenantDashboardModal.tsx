@@ -376,13 +376,19 @@ export default function TenantDashboardModal({
                     { id: "locker", name: "Locker", desc: "Elektronski ormarići" },
                     { id: "dokumentArt", name: "DokumentArt", desc: "Javne nabavke i ugovori" },
                     { id: "logistix", name: "LogistiX", desc: "Transport, GPS, CMR i flota" },
+                    { id: "fluxaClub", name: "FluxaCLUB", desc: "Klupski ERP, članarine i blagajna" },
+                    { id: "fluxaRental", name: "Fluxa Rental", desc: "Zakupi, brojila, QR/OCR i režije" },
+                    { id: "fluxaTiming", name: "FluxaTiming", desc: "LED semafori, Ares 21 i CGi" },
                   ].map((m) => {
                     const isIncluded =
                       tenant.modules.includes(m.id) ||
                       tenant.profile === "ENTERSYS" ||
                       (tenant.profile === "FLUXAPOS" && m.id === "fluxaPos") ||
                       (tenant.profile === "JAVNENABAVKE" && m.id === "dokumentArt") ||
-                      (tenant.profile === "LOGISTIX" && m.id === "logistix");
+                      (tenant.profile === "LOGISTIX" && m.id === "logistix") ||
+                      (tenant.profile === "FLUXACLUB" && m.id === "fluxaClub") ||
+                      ((tenant.profile === "RENTAL" || tenant.profile === "ZAKUPAC") && m.id === "fluxaRental") ||
+                      ((tenant.profile === "FLUXATIMING" || tenant.profile === "FLUXASCB") && m.id === "fluxaTiming");
 
                     return (
                       <div
